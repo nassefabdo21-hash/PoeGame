@@ -55,7 +55,9 @@ public class MainActivity extends Activity {
     float x = e.getAxisValue(MotionEvent.AXIS_X), y = e.getAxisValue(MotionEvent.AXIS_Y);
     if (Math.hypot(x, y) <= 0.22) { x = e.getAxisValue(MotionEvent.AXIS_HAT_X); y = e.getAxisValue(MotionEvent.AXIS_HAT_Y); }
     float rt = Math.max(e.getAxisValue(MotionEvent.AXIS_RTRIGGER), e.getAxisValue(MotionEvent.AXIS_GAS));
-    js("window.padAxes&&padAxes(" + x + "," + y + "," + rt + ")");
+    // right stick turns the camera
+    float cx = e.getAxisValue(MotionEvent.AXIS_Z), cy = e.getAxisValue(MotionEvent.AXIS_RZ);
+    js("window.padAxes&&padAxes(" + x + "," + y + "," + rt + "," + cx + "," + cy + ")");
     return true;
   }
   @Override protected void onPause() { js("window.padAxes&&padAxes(0,0,0)"); super.onPause(); web.onPause(); web.pauseTimers(); }
